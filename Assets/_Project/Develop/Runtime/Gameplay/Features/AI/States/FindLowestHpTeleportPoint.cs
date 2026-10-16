@@ -2,18 +2,15 @@ using _Project.Develop.Runtime.Gameplay.EntitiesCore;
 using _Project.Develop.Runtime.Gameplay.Features.ApplyDamage;
 using _Project.Develop.Runtime.Utilities.Conditions;
 using _Project.Develop.Runtime.Utilities.Reactive;
-using _Project.Develop.Runtime.Utilities.StateMachineCore;
 using UnityEngine;
 
 namespace _Project.Develop.Runtime.Gameplay.Features.AI.States
 {
-    public class FindLowestHpTeleportPoint : State, IFindTeleportPoint
+    public class FindLowestHpTeleportPoint : IFindTeleportPoint
     {
         private readonly Entity _entity;
         private readonly Transform _transform;
         private readonly ReactiveVariable<float> _teleportRadius;
-        
-        private readonly ReactiveVariable<Vector3> _selectedTeleportPoint;
         
         private readonly EntitiesLiveContext _entitiesLiveContext;
 
@@ -23,28 +20,23 @@ namespace _Project.Develop.Runtime.Gameplay.Features.AI.States
             _transform = entity.Transform;
             _teleportRadius = entity.TeleportRadius;
             
-            _selectedTeleportPoint = entity.SelectedTeleportPoint;
-            
             _entitiesLiveContext = entitiesLiveContext;
         }
 
-        public override void Enter()
+        public bool TryGetPoint(out Vector3 point)
         {
-            base.Enter();
+            point = default;
 
             Entity target = FindLowestHpTarget();
             if (target == null)
-                return;
+                return false;
 
             Vector3 direction = target.Transform.position - _transform.position;
             direction.y = 0f;
 
-            Vector3 point = _transform.position + Vector3.ClampMagnitude(direction, _teleportRadius.Value);
-
-            _selectedTeleportPoint.Value = point;
+            point = _transform.position + Vector3.ClampMagnitude(direction, _teleportRadius.Value);
+            return true;
         }
-
-        public void Update(float deltaTime) { }
 
         private Entity FindLowestHpTarget()
         {

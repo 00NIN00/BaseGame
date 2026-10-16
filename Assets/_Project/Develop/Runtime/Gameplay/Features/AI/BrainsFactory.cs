@@ -130,7 +130,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.AI
             List<IDisposable> disposables = new List<IDisposable>();
             
             EmptyState waitState = new EmptyState();
-            IFindTeleportPoint findPointState = findTeleportPoint;
+            FindTeleportPointState findPointState = new FindTeleportPointState(entity, findTeleportPoint);
             TeleportState teleportState = new TeleportState(entity);
             AttackAfterTeleportState attackState = new AttackAfterTeleportState(entity);
 
@@ -157,7 +157,8 @@ namespace _Project.Develop.Runtime.Gameplay.Features.AI
             behavior.AddState(attackState);
 
             behavior.AddTransition(waitState, findPointState, canStartTeleport);
-            behavior.AddTransition(findPointState, teleportState, new FuncCondition(() => true));
+            behavior.AddTransition(findPointState, teleportState, new FuncCondition(() => findPointState.HasPoint));
+            behavior.AddTransition(findPointState, waitState, new FuncCondition(() => !findPointState.HasPoint));
             behavior.AddTransition(teleportState, attackState, teleportExecutedCondition);
             behavior.AddTransition(attackState, waitState, new FuncCondition(() => true));
 

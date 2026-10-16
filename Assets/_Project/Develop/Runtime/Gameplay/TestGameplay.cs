@@ -79,10 +79,10 @@ namespace _Project.Develop.Runtime.Gameplay
                 _brainsFactory.CreateManualHeroBrain(_entity);
 
             if (UnityEngine.Input.GetKeyDown(KeyCode.Alpha4))
-                _brainsFactory.CreateTeleportingCharacterBrain(_teleportingCharacter, new FindRandomTeleportPointState(_teleportingCharacter));
+                _brainsFactory.CreateTeleportingCharacterBrain(_teleportingCharacter, new FindRandomTeleportPoint(_teleportingCharacter));
             
             if (UnityEngine.Input.GetKeyDown(KeyCode.Alpha5))
-                _brainsFactory.CreateTeleportingCharacterBrain(_teleportingCharacter, new FindLowestHpTeleportPoint(_teleportingCharacter, _entitiesLiveContext), true);
+                _brainsFactory.CreateTeleportingCharacterBrain(_teleportingCharacter, new FindLowestHpTeleportPoint(_teleportingCharacter, _entitiesLiveContext));
         }
     }
 }
