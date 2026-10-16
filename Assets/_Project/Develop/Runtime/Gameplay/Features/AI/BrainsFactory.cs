@@ -125,7 +125,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.AI
             return brain;
         }
 
-        public StateMachineBrain CreateTeleportingCharacterBrain(Entity entity, IFindTeleportPoint findTeleportPoint, bool saveEnergy = false)
+        public StateMachineBrain CreateTeleportingCharacterBrain(Entity entity, IFindTeleportPoint findTeleportPoint)
         {
             List<IDisposable> disposables = new List<IDisposable>();
             
@@ -145,8 +145,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.AI
                 .Add(new FuncCondition(() => teleportTimer.IsOver))
                 .Add(entity.CanTeleport)
                 .Add(new FuncCondition(() =>
-                    !saveEnergy ||
-                    entity.CurrentEnergy.Value >= entity.MaxEnergy.Value * 0.4f))
+                    entity.CurrentEnergy.Value >= entity.MaxEnergy.Value * entity.EnergyLimitToTeleport.Value))
                 ; 
 
             

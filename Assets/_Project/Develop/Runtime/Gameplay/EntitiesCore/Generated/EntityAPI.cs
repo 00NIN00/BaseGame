@@ -50,6 +50,30 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
 			return AddComponent(new _Project.Develop.Runtime.Gameplay.Features.Teleport.TeleportEnergyCost() {Value = value}); 
 		}
 
+		public _Project.Develop.Runtime.Gameplay.Features.Teleport.EnergyLimitToTeleport EnergyLimitToTeleportC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Teleport.EnergyLimitToTeleport>();
+
+		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> EnergyLimitToTeleport => EnergyLimitToTeleportC.Value;
+
+		public bool TryGetEnergyLimitToTeleport(out _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out _Project.Develop.Runtime.Gameplay.Features.Teleport.EnergyLimitToTeleport component);
+			if(result)
+				value = component.Value;
+			else
+				value = default(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public _Project.Develop.Runtime.Gameplay.EntitiesCore.Entity AddEnergyLimitToTeleport()
+		{
+			return AddComponent(new _Project.Develop.Runtime.Gameplay.Features.Teleport.EnergyLimitToTeleport() { Value = new _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() });
+		}
+
+		public _Project.Develop.Runtime.Gameplay.EntitiesCore.Entity AddEnergyLimitToTeleport(_Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new _Project.Develop.Runtime.Gameplay.Features.Teleport.EnergyLimitToTeleport() {Value = value});
+		}
+
 		public _Project.Develop.Runtime.Gameplay.Features.Teleport.TeleportCooldownInitialTime TeleportCooldownInitialTimeC => GetComponent<_Project.Develop.Runtime.Gameplay.Features.Teleport.TeleportCooldownInitialTime>();
 
 		public _Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> TeleportCooldownInitialTime => TeleportCooldownInitialTimeC.Value;

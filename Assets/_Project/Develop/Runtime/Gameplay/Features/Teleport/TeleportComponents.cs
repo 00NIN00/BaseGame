@@ -14,6 +14,11 @@ namespace _Project.Develop.Runtime.Gameplay.Features.Teleport
     {
         public ReactiveVariable<float> Value;
     }
+
+    public class EnergyLimitToTeleport : IEntityComponent
+    {
+        public ReactiveVariable<float> Value;
+    }
     
     // Кулдаун телепортации
     public class TeleportCooldownInitialTime : IEntityComponent

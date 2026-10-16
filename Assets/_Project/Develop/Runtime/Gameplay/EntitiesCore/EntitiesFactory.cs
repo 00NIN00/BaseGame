@@ -288,6 +288,7 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
                 .AddAddEnergyEvent()
                 .AddTeleportRadius(new ReactiveVariable<float>(4))
                 .AddTeleportEnergyCost(new ReactiveVariable<float>(1))
+                .AddEnergyLimitToTeleport(new ReactiveVariable<float>(0.4f))
                 .AddTeleportCooldownInitialTime(new ReactiveVariable<float>(4))
                 // .AddTeleportCooldownCurrentTime(new ReactiveVariable<float>(4))
                 // .AddInTeleportCooldown()
