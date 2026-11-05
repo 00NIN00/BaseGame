@@ -1,6 +1,5 @@
 using _Project.Develop.Runtime.Gameplay.EntitiesCore;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore.Systems;
-using _Project.Develop.Runtime.Gameplay.Features.ApplyDamage;
 using _Project.Develop.Runtime.Utilities;
 using _Project.Develop.Runtime.Utilities.Conditions;
 using _Project.Develop.Runtime.Utilities.Reactive;
@@ -12,6 +11,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.AreaTakeDamage
     /// </summary>
     public class DealAreaDamageSystem : IInitializableSystem, IUpdatableSystem
     {
+        private Entity _entity;
         private Buffer<Entity> _targets;
         private ReactiveVariable<float> _damage;
 
@@ -19,6 +19,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.AreaTakeDamage
 
         public void OnInit(Entity entity)
         {
+            _entity = entity;
             _targets = entity.AreaDamageTargetsBuffer;
             _damage = entity.AreaDamageAmount;
             _canAreaDamage = entity.CanAreaDamage;
@@ -32,8 +33,7 @@ namespace _Project.Develop.Runtime.Gameplay.Features.AreaTakeDamage
                 {
                     Entity target = _targets.Items[i];
 
-                    if (target.HasComponent<TakeDamageRequest>())
-                        target.TakeDamageRequest.Invoke(_damage.Value);
+                    EntitiesHelper.TryTakeDamageFrom(_entity, target, _damage.Value);
                 }
             }
         }

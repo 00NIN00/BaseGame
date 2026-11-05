@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using _Project.Develop.Runtime.Configs.Gameplay.Entities;
 using _Project.Develop.Runtime.Configs.Gameplay.Levels;
 using _Project.Develop.Runtime.Configs.Meta.Wallet;
 using _Project.Develop.Runtime.Gameplay;
@@ -22,6 +23,7 @@ namespace _Project.Develop.Runtime.Utilities.ConfigsManagement
             { typeof(ConfigBuyReset), "Configs/Meta/ConfigBuyReset" },
             { typeof(ConfigCurrencyIcons), "Configs/Meta/Wallet/ConfigCurrencyIcons"},
             { typeof(ConfigLevelsList), "Configs/Gameplay/Levels/ConfigLevels"},
+            { typeof(HeroConfig), "Configs/Gameplay/Entities/Character/HeroConfig"},
         };
         
         public ResourcesConfigsLoader(ResourcesAssetsLouder resourcesAssetsLouder)

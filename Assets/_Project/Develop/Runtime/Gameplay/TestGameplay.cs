@@ -1,6 +1,9 @@
+using _Project.Develop.Runtime.Configs.Gameplay.Entities;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore;
 using _Project.Develop.Runtime.Gameplay.Features.AI;
 using _Project.Develop.Runtime.Gameplay.Features.AI.States;
+using _Project.Develop.Runtime.Gameplay.Features.Enemies;
+using _Project.Develop.Runtime.Gameplay.Features.MainHero;
 using _Project.Develop.Runtime.Infrastructure.DI;
 using _Project.Develop.Runtime.Utilities.Conditions;
 using UnityEngine;
@@ -13,9 +16,15 @@ namespace _Project.Develop.Runtime.Gameplay
         private EntitiesFactory _entitiesFactory;
         private BrainsFactory _brainsFactory;
 
+        [SerializeField] private HeroConfig _heroConfig;
+        [SerializeField] private GhostConfig _ghostConfig;
+        
+        private MainHeroFactory  _mainHeroFactory;
+        private EnemiesFactory _enemiesFactory;
+        
         private EntitiesLiveContext _entitiesLiveContext;
         
-        private Entity _entity;
+        private Entity _hero;
         private Entity _ghost;
         private Entity _entity2;
         
@@ -29,17 +38,17 @@ namespace _Project.Develop.Runtime.Gameplay
             _entitiesFactory = _container.Resolve<EntitiesFactory>();
             _brainsFactory = _container.Resolve<BrainsFactory>();
             _entitiesLiveContext = _container.Resolve<EntitiesLiveContext>();
+            
+            _mainHeroFactory = _container.Resolve<MainHeroFactory>();
+            _enemiesFactory = _container.Resolve<EnemiesFactory>();
         }
 
         public void Run()
         {
-            _entity = _entitiesFactory.CreateHero(Vector3.zero);
-            _entity.AddCurrentTarget();
-            // _brainsFactory.CreateMainHeroBrain(_entity, new NearestDamageableTargetSelector(_entity));
-            _brainsFactory.CreateManualHeroBrain(_entity);
-            
-            _ghost = _entitiesFactory.CreateGhost(Vector3.zero + Vector3.forward * 5);
+            _hero = _mainHeroFactory.Create(Vector3.zero);
 
+            _ghost = _enemiesFactory.Create(Vector3.zero + Vector3.forward * 5, _ghostConfig);
+            
             _teleportingCharacter = _entitiesFactory.CreateTeleportingCharacter(Vector3.zero + Vector3.forward * 10);
           
             
@@ -73,10 +82,10 @@ namespace _Project.Develop.Runtime.Gameplay
                 _brainsFactory.CreateGhostBrain(_ghost);
 
             if (UnityEngine.Input.GetKeyDown(KeyCode.Alpha8))
-                _brainsFactory.CreateMainHeroBrain(_entity, new NearestDamageableTargetSelector(_entity));
+                _brainsFactory.CreateMainHeroBrain(_hero, new NearestDamageableTargetSelector(_hero));
 
             if (UnityEngine.Input.GetKeyDown(KeyCode.Alpha7))
-                _brainsFactory.CreateManualHeroBrain(_entity);
+                _brainsFactory.CreateManualHeroBrain(_hero);
 
             if (UnityEngine.Input.GetKeyDown(KeyCode.Alpha4))
                 _brainsFactory.CreateTeleportingCharacterBrain(_teleportingCharacter, new FindRandomTeleportPoint(_teleportingCharacter));
