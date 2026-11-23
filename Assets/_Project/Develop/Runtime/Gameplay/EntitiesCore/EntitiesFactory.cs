@@ -257,6 +257,28 @@ namespace _Project.Develop.Runtime.Gameplay.EntitiesCore
             return entity;
         }
         
+        public Entity CreateContactTrigger(Vector3 position)
+        {
+            Entity entity = CreateEntity();
+            
+            _monoEntitiesFactory.Create(entity, position, "Entities/ContactTrigger");
+
+            entity
+                .AddContactsDetectingMask(Layers.CharactersMask)
+                .AddContactCollidersBuffer(new Buffer<Collider>(64))
+                .AddContactEntitiesBuffer(new Buffer<Entity>(64))
+                ;
+            
+            entity
+                .AddSystem(new BodyContactDetectionSystem())
+                .AddSystem(new BodyContactsEntitiesFilterSystem(_collidersRegistryService))
+                ;
+            
+            _entitiesLiveContext.Add(entity);
+            
+            return entity;
+        }
+        
         public Entity CreateTeleportingCharacter(Vector3 position)
         {
             Entity entity = CreateEntity();

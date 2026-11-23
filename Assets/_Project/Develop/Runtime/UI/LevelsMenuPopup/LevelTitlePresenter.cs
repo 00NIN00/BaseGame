@@ -12,7 +12,7 @@ namespace _Project.Develop.Runtime.UI.LevelsMenuPopup
         private readonly LevelsProgressionService _levelsService;
         private readonly ICoroutinesPerformer _coroutinesPerformer;
         private readonly SceneSwitcherService _sceneSwitcherService;
-        private readonly ConfigLevel _configLevel;
+        private readonly LevelConfig _levelConfig;
 
         private readonly int _levelNumber;
         private readonly LevelTitleView _view;
@@ -23,14 +23,14 @@ namespace _Project.Develop.Runtime.UI.LevelsMenuPopup
             SceneSwitcherService sceneSwitcherService,
             int levelNumber,
             LevelTitleView view,
-            ConfigLevel configLevel)
+            LevelConfig levelConfig)
         {
             _levelsService = levelsService;
             _coroutinesPerformer = coroutinesPerformer;
             _sceneSwitcherService = sceneSwitcherService;
             _levelNumber = levelNumber;
             _view = view;
-            _configLevel = configLevel;
+            _levelConfig = levelConfig;
         }
 
         public LevelTitleView View => _view;
@@ -79,7 +79,7 @@ namespace _Project.Develop.Runtime.UI.LevelsMenuPopup
 
             _coroutinesPerformer
                 .StartPerform(
-                    _sceneSwitcherService.ProcessSwitchTo(Scenes.Gameplay, new GameplayInputArgs()));
+                    _sceneSwitcherService.ProcessSwitchTo(Scenes.Gameplay, new GameplayInputArgs(_levelNumber)));
         }
     }
 }

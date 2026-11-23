@@ -625,7 +625,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _heroConfig: {fileID: 11400000, guid: 62fc0664badad26478b4de60a00b7b34, type: 2}
-  _ghostConfig: {fileID: 11400000, guid: 23311abc106733f41904f6360ecaeaea, type: 2}
+  _stageConfig: {fileID: 11400000, guid: a1b7546df92da4f43bcc241166322661, type: 2}
 --- !u!1 &1766601494
 GameObject:
   m_ObjectHideFlags: 0

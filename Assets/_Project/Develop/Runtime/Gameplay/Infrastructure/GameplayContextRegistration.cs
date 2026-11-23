@@ -1,3 +1,5 @@
+using _Project.Develop.Runtime.Configs.Gameplay.Levels;
+using _Project.Develop.Runtime.Configs.Gameplay.Stages;
 using _Project.Develop.Runtime.Utilities.AssetsManagement;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore.Mono;
@@ -5,18 +7,25 @@ using _Project.Develop.Runtime.Gameplay.Features.AI;
 using _Project.Develop.Runtime.Gameplay.Features.Enemies;
 using _Project.Develop.Runtime.Gameplay.Features.InputFeature;
 using _Project.Develop.Runtime.Gameplay.Features.MainHero;
+using _Project.Develop.Runtime.Gameplay.Features.StagesFeature;
+using _Project.Develop.Runtime.Gameplay.States;
 using _Project.Develop.Runtime.Infrastructure.DI;
 using _Project.Develop.Runtime.UI.Gameplay;
 using _Project.Develop.Runtime.UI.Core;
 using _Project.Develop.Runtime.UI;
+using _Project.Develop.Runtime.Utilities.ConfigsManagement;
 using UnityEngine;
 
 namespace _Project.Develop.Runtime.Gameplay.Infrastructure
 {
     public static class GameplayContextRegistration
     {
+        private static GameplayInputArgs _inputArgs;
+        
         public static void Process(DIContainer container, GameplayInputArgs args)
         {
+            _inputArgs = args;
+            
             container.RegisterAsSingle(CreateMainMenuUIRoot).NonLazy();
             container.RegisterAsSingle(CreateMainMenuPresentersFactory);
             container.RegisterAsSingle(CreateMainMenuScreenPresenter).NonLazy();
@@ -28,10 +37,52 @@ namespace _Project.Develop.Runtime.Gameplay.Infrastructure
             container.RegisterAsSingle(CreateAIBrainsContext);
             container.RegisterAsSingle(CreateMainHeroFactory);
             container.RegisterAsSingle(CreateEnemiesFactory);
+            container.RegisterAsSingle(CreateStagesFactory);
+            container.RegisterAsSingle(CreateStageProviderService);
+            container.RegisterAsSingle(CreatePreparationTriggerService);
+            container.RegisterAsSingle(CreateGameplayStatesFactory);
+            container.RegisterAsSingle(CreateGameplayStatesContext);
+            container.RegisterAsSingle(CreateMainHeroHolderService).NonLazy();
             container.RegisterAsSingle<IInputService>(CreateDesktopInput);
             container.RegisterAsSingle(CreateCollidersRegistryService);
         }
 
+        private static GameplayStatesContext CreateGameplayStatesContext(DIContainer c)
+        {
+            return new GameplayStatesContext(c.Resolve<GameplayStatesFactory>().CreateGameplayStateMachine(_inputArgs));
+        }
+        
+        private static GameplayStatesFactory CreateGameplayStatesFactory(DIContainer c)
+        {
+            return new  GameplayStatesFactory(c);
+        }
+
+        private static MainHeroHolderService CreateMainHeroHolderService(DIContainer c)
+        {
+            return new MainHeroHolderService(c.Resolve<EntitiesLiveContext>());
+        }
+        
+        private static PreparationTriggerService CreatePreparationTriggerService(DIContainer c)
+        {
+            return new PreparationTriggerService(
+                c.Resolve<EntitiesFactory>(),
+                c.Resolve<EntitiesLiveContext>());
+        }
+        
+        private static StageProviderService CreateStageProviderService(DIContainer c)
+        {
+            return new StageProviderService(
+                c.Resolve<ConfigsProviderService>()
+                    .GetConfig<ConfigLevelsList>()
+                    .GetBy(_inputArgs.LevelNumber),
+                c.Resolve<StagesFactory>());
+        }
+        
+        private static StagesFactory CreateStagesFactory(DIContainer c)
+        {
+            return new StagesFactory(c);
+        }
+        
         private static MainHeroFactory CreateMainHeroFactory(DIContainer c)
         {
             return new MainHeroFactory(c);

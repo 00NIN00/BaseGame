@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace _Project.Develop.Runtime.Configs.Gameplay.Entities
 {
-    [CreateAssetMenu(menuName = "Config/Gameplay/Entities/NewGhostConfig",  fileName = "GhostConfig")]
+    [CreateAssetMenu(menuName = "Configs/Gameplay/Entities/NewGhostConfig",  fileName = "GhostConfig")]
     public class GhostConfig : EntityConfig
     {
         [field: SerializeField] public string PrefabPath { get; private set; } = "Entities/Ghost";

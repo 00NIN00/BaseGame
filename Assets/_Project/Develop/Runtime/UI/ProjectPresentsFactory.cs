@@ -57,7 +57,7 @@ namespace _Project.Develop.Runtime.UI
                 _container.Resolve<ICoroutinesPerformer>());
         }
 
-        public LevelTitlePresenter CreateLevelTitlePresenter(LevelTitleView view, int levelNumber, ConfigLevel configLevel)
+        public LevelTitlePresenter CreateLevelTitlePresenter(LevelTitleView view, int levelNumber, LevelConfig levelConfig)
         {
             return new LevelTitlePresenter(
                 _container.Resolve<LevelsProgressionService>(),
@@ -65,7 +65,7 @@ namespace _Project.Develop.Runtime.UI
                 _container.Resolve<SceneSwitcherService>(),
                 levelNumber,
                 view,
-                configLevel);
+                levelConfig);
         }
 
         public LevelsMenuPopupPresenter CreateLevelsMenuPopupPresenter(LevelsMenuPopupView view)

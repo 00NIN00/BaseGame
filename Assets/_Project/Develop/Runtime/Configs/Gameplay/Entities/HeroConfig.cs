@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace _Project.Develop.Runtime.Configs.Gameplay.Entities
 {
-    [CreateAssetMenu(menuName = "Config/Gameplay/Entities/HeroConfig", fileName = "HeroConfig")]
+    [CreateAssetMenu(menuName = "Configs/Gameplay/Entities/HeroConfig", fileName = "HeroConfig")]
     public class HeroConfig : EntityConfig
     {
         [field: SerializeField] public string PrefabPath { get; private set; } = "Entities/Hero";

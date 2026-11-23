@@ -1,9 +1,12 @@
+using System;
 using _Project.Develop.Runtime.Configs.Gameplay.Entities;
+using _Project.Develop.Runtime.Configs.Gameplay.Stages;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore;
 using _Project.Develop.Runtime.Gameplay.Features.AI;
 using _Project.Develop.Runtime.Gameplay.Features.AI.States;
 using _Project.Develop.Runtime.Gameplay.Features.Enemies;
 using _Project.Develop.Runtime.Gameplay.Features.MainHero;
+using _Project.Develop.Runtime.Gameplay.Features.StagesFeature;
 using _Project.Develop.Runtime.Infrastructure.DI;
 using _Project.Develop.Runtime.Utilities.Conditions;
 using UnityEngine;
@@ -17,7 +20,10 @@ namespace _Project.Develop.Runtime.Gameplay
         private BrainsFactory _brainsFactory;
 
         [SerializeField] private HeroConfig _heroConfig;
-        [SerializeField] private GhostConfig _ghostConfig;
+        [SerializeField] private StageConfig _stageConfig;
+        
+        private StagesFactory _stagesFactory;
+        private IStage _stage;
         
         private MainHeroFactory  _mainHeroFactory;
         private EnemiesFactory _enemiesFactory;
@@ -41,13 +47,18 @@ namespace _Project.Develop.Runtime.Gameplay
             
             _mainHeroFactory = _container.Resolve<MainHeroFactory>();
             _enemiesFactory = _container.Resolve<EnemiesFactory>();
+            
+            _stagesFactory = _container.Resolve<StagesFactory>();
         }
 
         public void Run()
         {
             _hero = _mainHeroFactory.Create(Vector3.zero);
 
-            _ghost = _enemiesFactory.Create(Vector3.zero + Vector3.forward * 5, _ghostConfig);
+            _stage = _stagesFactory.Create(_stageConfig);
+            _stage.Compiled.Subscribe(OnCompleted);
+            _stage.Start();
+            // _ghost = _enemiesFactory.Create(Vector3.zero + Vector3.forward * 5, _ghostConfig);
             
             _teleportingCharacter = _entitiesFactory.CreateTeleportingCharacter(Vector3.zero + Vector3.forward * 10);
           
@@ -58,11 +69,19 @@ namespace _Project.Develop.Runtime.Gameplay
             _isRunning = true;
         }
 
+        private void OnCompleted()
+        {
+            Debug.Log("OnCompleted");
+            _stage.Cleanup();
+        }
+
         private void Update()
         {
             if (_isRunning== false)
                 return;
 
+            _stage.Update(Time.deltaTime);
+            
             // if (UnityEngine.Input.GetKeyDown(KeyCode.Space))
             //     _entity.TakeDamageRequest.Invoke(50);
             //
