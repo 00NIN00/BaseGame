@@ -45,7 +45,7 @@ namespace _Project.Develop.Runtime.Meta.Features.OutcomesGame
         }
 
         private void Save()
-            => _coroutinesPerformer.StartPerform(_playerDataProvider.Save());
+            => _coroutinesPerformer.StartPerform(_playerDataProvider.SaveAsync());
 
         public void ReadFrom(PlayerData data)
         {

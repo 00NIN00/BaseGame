@@ -32,7 +32,7 @@ namespace _Project.Develop.Runtime.Gameplay.States
             
             Debug.Log("WIN!");
             _levelsProgressionService.AddLevelToCompleted(_gameplayInputArgs.LevelNumber);
-            _playerDataProvider.Save();
+            _coroutinesPerformer.StartPerform(_playerDataProvider.SaveAsync());
         }
 
         public void Update(float deltaTime)

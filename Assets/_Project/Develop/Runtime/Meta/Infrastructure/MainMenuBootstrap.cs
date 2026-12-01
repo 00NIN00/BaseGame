@@ -40,7 +40,7 @@ namespace _Project.Develop.Runtime.Meta.Infrastructure
         {
             if (Input.GetKeyDown(KeyCode.S))
             {
-                _container.Resolve<ICoroutinesPerformer>().StartPerform(_playerDataProvider.Save());
+                _container.Resolve<ICoroutinesPerformer>().StartPerform(_playerDataProvider.SaveAsync());
                 
                 Debug.Log("Saved Data");
             }
