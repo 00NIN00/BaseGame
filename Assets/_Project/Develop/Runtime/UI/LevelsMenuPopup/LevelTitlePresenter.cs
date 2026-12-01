@@ -4,6 +4,7 @@ using _Project.Develop.Runtime.Meta.Features.LevelsProgression;
 using _Project.Develop.Runtime.UI.Core;
 using _Project.Develop.Runtime.Utilities.CoroutinesManagement;
 using _Project.Develop.Runtime.Utilities.SceneManagement;
+using UnityEngine;
 
 namespace _Project.Develop.Runtime.UI.LevelsMenuPopup
 {
@@ -37,21 +38,19 @@ namespace _Project.Develop.Runtime.UI.LevelsMenuPopup
         
         public void Initialize()
         {
-            // _view.SetLevel();
-
-            _view.SetActive();//сделал чтобы работало
-            //
-            // if (_levelsService.CanPlay(_levelNumber))
-            // {
-            //     if (_levelsService.IsLevelCompleted(_levelNumber))
-            //         _view.SetComplete();
-            //     else
-            //         _view.SetActive();
-            // }
-            // else
-            // {
-            //     _view.SetBlock();
-            // }
+            _view.SetLevel(_levelNumber.ToString());
+            
+            if (_levelsService.CanPlay(_levelNumber))
+            {
+                if (_levelsService.IsLevelCompleted(_levelNumber))
+                    _view.SetComplete();
+                else
+                    _view.SetActive();
+            }
+            else
+            {
+                _view.SetBlock();
+            }
         }
 
         public void Dispose()
@@ -71,11 +70,11 @@ namespace _Project.Develop.Runtime.UI.LevelsMenuPopup
         
         private void OnViewClicked()
         {
-            // if (_levelsService.CanPlay(_levelNumber) == false)
-            // {
-            //     Debug.Log("Уровень заблокирован, пройдите предыдущий");
-            //     return;
-            // }
+            if (_levelsService.CanPlay(_levelNumber) == false)
+            {
+                Debug.Log("Уровень заблокирован, пройдите предыдущий");
+                return;
+            }
 
             _coroutinesPerformer
                 .StartPerform(
