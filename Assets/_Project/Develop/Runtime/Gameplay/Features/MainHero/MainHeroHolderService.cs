@@ -1,9 +1,11 @@
+using System;
 using _Project.Develop.Runtime.Gameplay.EntitiesCore;
+using _Project.Develop.Runtime.Infrastructure.DI;
 using _Project.Develop.Runtime.Utilities.Reactive;
 
 namespace _Project.Develop.Runtime.Gameplay.Features.MainHero
 {
-    public class MainHeroHolderService
+    public class MainHeroHolderService : IInitializable, IDisposable
     {
         private EntitiesLiveContext  _entitiesLiveContext;
         private ReactiveEvent<Entity> _heroRegistered = new();

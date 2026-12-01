@@ -80,7 +80,7 @@ namespace _Project.Develop.Runtime.Gameplay.States
             gameplayCycle.AddState(defeatState);
             
             gameplayCycle.AddTransition(coreLoopState, winState, coreLoopToWinStateCondition);
-            gameplayCycle.AddTransition(winState, coreLoopState, coreLoopToDefeatStateCondition);
+            gameplayCycle.AddTransition(coreLoopState, defeatState, coreLoopToDefeatStateCondition);
             
             return gameplayCycle;
         }
